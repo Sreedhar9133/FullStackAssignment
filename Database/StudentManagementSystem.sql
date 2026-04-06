@@ -1,4 +1,4 @@
-IF DB_ID(''StudentManagementSystemDb'') IS NULL
+IF DB_ID('StudentManagementSystemDb') IS NULL
 BEGIN
     CREATE DATABASE StudentManagementSystemDb;
 END
@@ -7,7 +7,7 @@ GO
 USE StudentManagementSystemDb;
 GO
 
-IF OBJECT_ID(''dbo.Students'', ''U'') IS NULL
+IF OBJECT_ID('dbo.Students', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.Students
     (
@@ -25,7 +25,7 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Students)
 BEGIN
     INSERT INTO dbo.Students (Name, Email, Age, Course, CreatedDate)
     VALUES
-        (''Aarav Kumar'', ''aarav.kumar@example.com'', 22, ''Information Technology'', SYSUTCDATETIME()),
-        (''Diya Sharma'', ''diya.sharma@example.com'', 20, ''Electronics'', SYSUTCDATETIME());
+        ('Aarav Kumar', 'aarav.kumar@example.com', 22, 'Information Technology', SYSUTCDATETIME()),
+        ('Diya Sharma', 'diya.sharma@example.com', 20, 'Electronics', SYSUTCDATETIME());
 END
 GO
