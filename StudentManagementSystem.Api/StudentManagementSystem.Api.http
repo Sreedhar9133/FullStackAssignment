@@ -1,0 +1,29 @@
+@StudentManagementSystem.Api_HostAddress = http://localhost:5000
+@token = replace_with_token
+
+POST {{StudentManagementSystem.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin@123"
+}
+
+###
+
+GET {{StudentManagementSystem.Api_HostAddress}}/api/students
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+POST {{StudentManagementSystem.Api_HostAddress}}/api/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "age": 21,
+  "course": "Computer Science"
+}
