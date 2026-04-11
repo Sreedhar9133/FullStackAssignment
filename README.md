@@ -1,87 +1,89 @@
 # Student Management System
 
-ASP.NET Core Web API interview assignment for Zest India IT Pvt Ltd. This project implements a layered Student Management System with JWT authentication, SQL Server persistence, global exception handling, logging, and Swagger documentation.
+A layered ASP.NET Core Web API application designed to manage student records with secure authentication, structured architecture, and clean API design. This project demonstrates end-to-end backend development, including authentication, database interaction, error handling, and API documentation.
 
-## Tech Stack
+## Project Overview
 
-- ASP.NET Core Web API (.NET 9)
-- SQL Server
-- ADO.NET with `Microsoft.Data.SqlClient`
-- JWT Bearer Authentication
-- Swagger / OpenAPI
-- Built-in logging
+This application provides a complete backend solution for managing student data. It follows industry best practices such as layered architecture, separation of concerns, and secure API access.
 
-## Solution Structure
+The system enables users to:
 
-- `StudentManagementSystem.Api` - controllers, middleware, configuration, startup
-- `StudentManagementSystem.Application` - DTOs, interfaces, services, exceptions, options
-- `StudentManagementSystem.Domain` - domain entities
-- `StudentManagementSystem.Infrastructure` - SQL repository and JWT token service
-- `Database` - SQL script to create the database and seed sample students
+* Authenticate using JWT
+* Perform CRUD operations on student records
+* Access protected endpoints securely
+* Handle errors in a consistent format
 
-## Features
+## Key Features
 
-- Login endpoint to generate JWT token
-- Protected student endpoints
-- Get all students
-- Add new student
-- Update student
-- Delete student
-- Global exception middleware with consistent JSON responses
-- Swagger UI with JWT authorization support
+* JWT-based authentication for secure access
+* CRUD operations for student management
+* Layered architecture (Controller, Service, Repository)
+* Global exception handling using middleware
+* Structured logging for monitoring and debugging
+* Swagger integration for API documentation and testing
+* SQL Server for data persistence
+* Input validation and consistent API responses
 
-## Default Login
+## Architecture
 
-- Username: `admin`
-- Password: `Admin@123`
+The application is structured using a clean layered architecture:
 
-## SQL Server Setup
+* API Layer: Handles HTTP requests and responses
+* Application Layer: Contains business logic, DTOs, and interfaces
+* Domain Layer: Defines core entities
+* Infrastructure Layer: Manages database access and external services
 
-1. Create the database by running `Database/StudentManagementSystem.sql`.
-2. Update the connection string in `StudentManagementSystem.Api/appsettings.json` if your SQL Server instance is different.
+This design improves maintainability, scalability, and testability.
 
-Default connection string:
+## Database Design
 
-```json
-"DefaultConnection": "Server=localhost;Database=StudentManagementSystemDb;Trusted_Connection=True;TrustServerCertificate=True;"
-```
+The system uses SQL Server with a Student table containing the following fields:
 
-## Run the Project
+* Id
+* Name
+* Email (unique)
+* Age
+* Course
+* CreatedDate
 
-1. Restore packages:
+## Authentication and Security
 
-```powershell
-dotnet restore .\StudentManagementSystem.sln
-```
+* JWT tokens are generated upon successful login
+* All student-related endpoints are protected
+* Requests must include a valid token for authorization
+* Ensures secure and controlled access to resources
 
-2. Build the solution:
+## API Functionalities
 
-```powershell
-dotnet build .\StudentManagementSystem.sln
-```
+The API provides the following operations:
 
-3. Run the API:
+* User authentication and token generation
+* Retrieve all students
+* Add a new student
+* Update existing student details
+* Delete a student
 
-```powershell
-dotnet run --project .\StudentManagementSystem.Api
-```
+All responses follow a consistent JSON structure for both success and error scenarios.
 
-4. Open Swagger:
+## Error Handling and Logging
 
-- `http://localhost:5000/swagger`
+* Centralized exception handling using middleware
+* Returns structured and meaningful error responses
+* Logs important events for debugging and monitoring
 
-## API Endpoints
+## API Documentation
 
-- `POST /api/auth/login`
-- `GET /api/students`
-- `POST /api/students`
-- `PUT /api/students/{id}`
-- `DELETE /api/students/{id}`
+* Integrated Swagger UI for API exploration and testing
+* Supports JWT authorization within the interface
+* Clearly defines endpoints and request/response formats
 
-Use the JWT token returned from login in the `Authorize` button inside Swagger.
+## Highlights
 
-## Notes
+* Clean and maintainable codebase
+* Follows industry-standard architecture
+* Secure API implementation
+* Easy to extend and scale
 
-- Student endpoints require a valid JWT token.
-- Email is unique in the database.
-- Responses are wrapped in a consistent JSON structure for success and error cases.
+## Conclusion
+
+This project demonstrates a complete backend API development workflow, covering authentication, data management, error handling, and documentation. It reflects practical knowledge in building scalable and secure web APIs.
